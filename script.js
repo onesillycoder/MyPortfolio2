@@ -108,3 +108,28 @@ filterButtons.forEach((button) => {
     });
   });
 });
+
+// ---------- Back to top ----------
+const mainArea = document.querySelector('main');
+
+if (mainArea) {
+  const toTop = document.createElement('button');
+  toTop.type = 'button';
+  toTop.className = 'to-top';
+  toTop.title = 'Back to top';
+  toTop.setAttribute('aria-label', 'Back to top');
+  toTop.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  mainArea.append(toTop);
+
+  // Show it only after scrolling down a little
+  const updateToTop = () => toTop.classList.toggle('show', window.scrollY > 300);
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+
+  toTop.addEventListener('click', () => {
+    window.scrollTo(0, 0);
+    // The button is about to disappear, so move keyboard focus to the top too
+    const brand = document.querySelector('.brand');
+    if (brand) brand.focus({ preventScroll: true });
+  });
+}
